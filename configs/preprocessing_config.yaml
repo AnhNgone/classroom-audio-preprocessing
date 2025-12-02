@@ -1,0 +1,39 @@
+# PHASE 1: PREPROCESSING CONFIGURATION
+
+audio:
+  target_sample_rate: 16000
+  target_channels: 1
+  bit_depth: 16
+
+noise_reduction:
+  enabled: true
+  method: "spectral_gating" # spectral_gating, wiener, adaptive
+  stationary: false # False for classroom (dynamic noise)
+  prop_decrease: 0.8
+  freq_mask_smooth_hz: 500
+  time_mask_smooth_ms: 50
+
+normalization:
+  enabled: true
+  method: "peak" # peak, rms, loudness
+  target_level: 0.95
+
+resampling:
+  enabled: true
+  method: "kaiser_best" # kaiser_best, kaiser_fast, scipy
+
+vad:
+  enabled: true
+  aggressiveness: 2 # 0: least aggressive, 3: most aggressive
+  frame_duration_ms: 30 # 10, 20, or 30
+  padding_duration_ms: 300
+
+trimming:
+  enabled: true
+  top_db: 30
+  ref: "max"
+
+output:
+  format: "wav"
+  save_intermediate: false # Save steps for debugging
+  output_dir: "data/preprocessed"
